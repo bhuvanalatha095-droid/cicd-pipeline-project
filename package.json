@@ -1,0 +1,9 @@
+{
+  "name": "cicd-pipeline-project",
+  "version": "1.0.0",
+  "description": "Node.js CI/CD Pipeline Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
