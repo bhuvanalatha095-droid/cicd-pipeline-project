@@ -1,0 +1,51 @@
+{
+  "taskDefinitionArn":"arn:aws:ecs:ap-south-2:546854093462:task-definition/cicd-pipeline-project-task:1
+
+  "containerDefinitions": [
+    {
+      "name":"cicd-pipeline-project",
+      "image": 546854093462.dkr.ecr.ap-south-2.amazonaws.com/cicd-pipeline-project:latest
+      
+      "cpu": 0,
+      "portMappings": [
+        {
+          "containerPort": 3000,
+          "hostPort": 3000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        {
+          "name": "NODE_ENV",
+          "value": "production"
+        },
+        {
+          "name": "APP_VERSION",
+          "value": "1.0.0"
+        }
+      ],
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "curl -f http://localhost:3000/health || exit 1"
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 10
+      }
+    }
+  ],
+  "family": "cicd-pipeline-project-task",
+  "taskRoleArn": "arn:aws:iam::684897144122:role/ecsTaskExecutionRole",
+  "executionRoleArn": "arn:aws:iam::684897144122:role/ecsTaskExecutionRole",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "runtimePlatform": {
+    "operatingSystemFamily": "LINUX",
+    "cpuArchitecture": "X86_64"
+  }
+}
